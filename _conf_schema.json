@@ -1,0 +1,22 @@
+{
+  "user_agent": {
+    "type": "string",
+    "default": "astrbot_plugin_starrail_zhiku/0.4.2",
+    "description": "公开页面请求 User-Agent"
+  },
+  "enable_commands": {
+    "type": "bool",
+    "default": true,
+    "description": "启用 /sr 指令"
+  },
+  "enable_llm_tools": {
+    "type": "bool",
+    "default": true,
+    "description": "启用 LLM 工具调用"
+  },
+  "enable_basics_knowledge": {
+    "type": "bool",
+    "default": true,
+    "description": "向 LLM 提供可编辑的崩铁战斗与剧情基础知识模块"
+  }
+}

@@ -1,0 +1,8 @@
+name: astrbot_plugin_starrail_zhiku
+display_name: 星穹智库查询
+desc: 查询星穹智库公开页面，返回带版本和来源的星穹铁道结构化资料。
+short_desc: 星穹智库实时资料查询
+version: 0.4.3
+author: OpenAI
+repo: ""
+astrbot_version: ">=4.30.0b1,<5"

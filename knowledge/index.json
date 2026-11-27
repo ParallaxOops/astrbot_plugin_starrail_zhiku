@@ -1,0 +1,207 @@
+{
+  "modules": [
+    {
+      "id": "combat_speed",
+      "title": "战斗基础：速度与常态面板",
+      "file": "combat_speed.md",
+      "keywords": [
+        "速度",
+        "常态",
+        "面板",
+        "行动",
+        "阿格莱雅",
+        "进入战斗",
+        "基础速度",
+        "额外速度",
+        "遗器",
+        "装备",
+        "光锥",
+        "战斗前面板"
+      ]
+    },
+    {
+      "id": "combat_build_state",
+      "title": "战斗基础：常态面板与装备条件",
+      "file": "combat_build_state.md",
+      "keywords": [
+        "常态",
+        "速度",
+        "面板",
+        "装备",
+        "遗器",
+        "光锥",
+        "副词条",
+        "主词条",
+        "战斗前面板",
+        "队友"
+      ]
+    },
+    {
+      "id": "combat_action_value",
+      "title": "战斗基础：行动值与行动顺序",
+      "file": "combat_action_value.md",
+      "keywords": [
+        "行动值",
+        "行动顺序",
+        "拉条",
+        "推条",
+        "提前",
+        "延后",
+        "回合",
+        "行动轴",
+        "立即行动",
+        "常态"
+      ]
+    },
+    {
+      "id": "combat_extra_turn",
+      "title": "战斗基础：额外回合",
+      "file": "combat_extra_turn.md",
+      "keywords": [
+        "额外回合",
+        "追加攻击",
+        "终结技",
+        "额外行动",
+        "插入",
+        "优先级"
+      ]
+    },
+    {
+      "id": "combat_damage",
+      "title": "战斗基础：伤害与属性加成",
+      "file": "combat_damage.md",
+      "keywords": [
+        "伤害",
+        "攻击力",
+        "暴击",
+        "抗性",
+        "增伤",
+        "倍率",
+        "属性伤害"
+      ]
+    },
+    {
+      "id": "combat_attributes_resistance",
+      "title": "战斗基础：属性、弱点与抗性",
+      "file": "combat_attributes_resistance.md",
+      "keywords": [
+        "属性",
+        "弱点",
+        "抗性",
+        "抗性穿透",
+        "高抗性",
+        "伤害属性",
+        "弱点属性"
+      ]
+    },
+    {
+      "id": "combat_energy",
+      "title": "战斗基础：能量与终结技",
+      "file": "combat_energy.md",
+      "keywords": [
+        "能量",
+        "终结技",
+        "充能",
+        "恢复",
+        "能量上限"
+      ]
+    },
+    {
+      "id": "combat_break_status",
+      "title": "战斗基础：弱点击破与状态",
+      "file": "combat_break_status.md",
+      "keywords": [
+        "弱点",
+        "击破",
+        "韧性",
+        "超击破",
+        "击破伤害",
+        "状态",
+        "控制",
+        "持续伤害"
+      ]
+    },
+    {
+      "id": "combat_status",
+      "title": "战斗基础：增益、负面与持续伤害",
+      "file": "combat_status.md",
+      "keywords": [
+        "增益",
+        "负面",
+        "持续伤害",
+        "灼伤",
+        "裂伤",
+        "风化",
+        "触电",
+        "冻结",
+        "禁锢",
+        "纠缠",
+        "减防",
+        "减速"
+      ]
+    },
+    {
+      "id": "combat_turn",
+      "title": "战斗基础：回合阶段",
+      "file": "combat_turn.md",
+      "keywords": [
+        "回合",
+        "回合开始",
+        "角色行动",
+        "回合结束",
+        "持续时间",
+        "buff",
+        "额外回合"
+      ]
+    },
+    {
+      "id": "combat_effect_probability",
+      "title": "战斗基础：技能生效概率",
+      "file": "combat_effect_probability.md",
+      "keywords": [
+        "概率",
+        "基础概率",
+        "固定概率",
+        "效果命中",
+        "效果抵抗",
+        "特殊抵抗",
+        "冻结抵抗",
+        "挂状态"
+      ]
+    },
+    {
+      "id": "character_trace",
+      "title": "角色资料基础：技能、行迹、星魂与材料",
+      "file": "character_trace.md",
+      "keywords": [
+        "技能",
+        "行迹",
+        "星魂",
+        "材料",
+        "普攻",
+        "战技",
+        "天赋",
+        "终结技",
+        "大招",
+        "等级",
+        "10级",
+        "星魂等级",
+        "层数上限"
+      ]
+    },
+    {
+      "id": "lore_basics",
+      "title": "剧情资料基础：角色身份与关系",
+      "file": "lore_basics.md",
+      "keywords": [
+        "剧情",
+        "身份",
+        "关系",
+        "故事",
+        "角色",
+        "星神",
+        "阵营"
+      ]
+    }
+  ]
+}
