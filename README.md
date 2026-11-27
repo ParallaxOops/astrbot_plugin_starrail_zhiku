@@ -1,43 +1,93 @@
 # 星穹智库 AstrBot 插件
 
-面向 AstrBot LLM 的《崩坏：星穹铁道》资料查询插件。插件访问星穹智库公开 SSR 页面和 JSON 接口，将带来源、版本、更新时间和证据的结构化结果交给 LLM 组织回答。
+让 AstrBot 的 LLM 查询《崩坏：星穹铁道》资料，并根据查询结果组织自然语言回答。插件连接星穹智库公开数据，适合角色培养、配队、材料、版本资讯和游戏机制等问题。
 
-## LLM 工具
+## 作用
 
-`sr_character_lookup` 角色详情、技能、行迹、星魂、材料和关联链接。`sr_lightcone_lookup` 光锥详情。`sr_relic_lookup` 遗器套装。`sr_enemy_lookup` 敌对单位。`sr_item_lookup` 物品。`sr_achievement_lookup` 任意成就。`sr_team_lookup` 配队和二级队伍详情。`sr_ranking_lookup` 强度排行。`sr_challenge_lookup` 四种高难模式。`sr_showcase_lookup` UID 展柜。`sr_version_news` 版本资讯。`sr_term_lookup` 术语。`sr_basics_lookup` 本地基础知识。
+插件向 LLM 提供以下查询能力：
 
-查询结果包含 `ok`、`version`、`site_updated_at`、`source_url`、`data` 和 `warnings`，由 LLM 负责组织最终回答。涉及速度、伤害、能量、击破、行动值、状态或剧情关系时，应先调用 `sr_basics_lookup`。
+- 角色详情，包括技能、行迹、行迹节点、星魂、培养材料和相关页面链接
+- 光锥、遗器、敌对单位和物品资料
+- 成就查询
+- 配队推荐，以及角色对应的详细配队页面
+- 强度排行
+- 高难内容
+- UID 展柜查询
+- 版本资讯
+- 术语解释
+- 游戏基础知识
 
-支持 `/sr角色`、`/sr光锥`、`/sr遗器`、`/sr敌人`、`/sr物品`、`/sr成就`、`/sr配队`、`/sr排行`、`/sr展柜`、`/sr高难`、`/sr术语`、`/sr版本` 和 `/sr基础知识`。
+查询结果会交给 AstrBot 当前使用的 LLM，由模型结合对话上下文整理成最终回答。机器人不会把接口返回的 JSON 原样直接发送给用户。
 
-首页检索、跃迁记录、小游戏、模拟宇宙和自定义排行不注册为插件功能。术语词典保留现状。
+插件支持通过自然语言调用，也支持以下指令：
 
-## 数据策略
-
-角色、光锥、遗器、敌对和物品先读索引再读详情。角色详情优先读 `/json/avatar/{id}.json` 和 `/json/build/{id}.json`，提取技能等级、行迹树、节点说明、星魂、材料和真实链接。成就优先读 `/json/achievement.json`。配队读索引和 `/team/{角色ID}`。排行读 `/tierList`。高难读 `/challenge/moc`、`pure`、`apo`、`arb`。展柜调用 `/api/show?uid={uid}`。
-
-JSON 请求不读取 `version.json`，也不附加资源版本参数。插件使用异步 `httpx`、磁盘缓存、并发限制和重试。游戏数据只新增，不进行旧版本删除检查。
-
-## 安装和配置
-
-将目录复制到 AstrBot 的 `data/plugins/astrbot_plugin_starrail_zhiku/`，或在 WebUI 上传压缩包，安装依赖后重载插件。当前版本为 `0.4.3`，兼容 `>=4.30.0b1,<5`。配置界面只保留 LLM 工具、用户指令和基础知识开关。站点地址、公开 JSON、超时、缓存和并发参数按当前默认值固定在代码中。
-
-## 开发测试
-
-```powershell
-python -m pip install -e .
-python -m pip install pytest pytest-asyncio ruff
-python -m pytest -q
-ruff check .
+```text
+/sr角色
+/sr光锥
+/sr遗器
+/sr敌人
+/sr物品
+/sr成就
+/sr配队
+/sr排行
+/sr展柜
+/sr高难
+/sr术语
+/sr版本
+/sr基础知识
 ```
 
-`tests/fixtures/` 提供离线回归数据。运行缓存位于 AstrBot 插件数据目录，不提交缓存、令牌或 AstrBot 私密配置。
+## 安装
 
-## Git 提交
+### 从 AstrBot 插件市场安装
 
-插件目录本身是独立 Git 仓库。提交前运行 `git status`、`python -m pytest -q` 和 `ruff check .`，然后执行 `git add .` 与 `git commit -m "feat: update Star Rail knowledge lookup"`。
+在 AstrBot 管理面板打开“插件 → 插件市场”，搜索“星穹智库”，选择插件并安装。安装完成后重载插件即可使用。
 
-## 目录
+### 从 GitHub 安装
 
-`main.py` 是 AstrBot 入口，`services/client.py` 负责请求和缓存，`services/parser.py` 负责页面解析，`services/service.py` 负责查询编排，`knowledge/` 保存可编辑基础知识，`tests/` 保存离线测试。
+在 AstrBot 管理面板选择“插件 → 已安装 → 安装插件 → 从链接安装”，填写：
 
+```text
+https://github.com/ParallaxOops/astrbot_plugin_starrail_zhiku
+```
+
+AstrBot 会自动读取插件元数据并安装依赖。插件兼容 AstrBot `>=4.30.0b1,<5`，当前版本为 `0.4.3`。
+
+### 配置
+
+插件安装后可在配置页面启用或停用以下选项：
+
+- LLM 工具
+- `/sr...` 用户指令
+- 基础知识查询
+
+站点地址、公开 JSON 数据、请求超时、缓存和并发参数采用插件默认值，不需要额外设置。
+
+## 使用方式
+
+直接向机器人提出问题即可，例如：
+
+```text
+阿格莱雅的行迹效果和升级材料是什么？
+给我推荐一套适合黄泉的配队。
+查询成就“全副武装”。
+查看 UID 123456789 的展柜。
+这期混沌回忆有哪些关卡和敌人？
+解释一下击破特攻和超击破的区别。
+```
+
+涉及角色、光锥、遗器、材料或版本资讯时，模型会调用对应资料工具。涉及速度、伤害、能量、击破、行动值、状态或剧情关系等机制问题时，模型可以先查询基础知识，再结合具体资料回答。
+
+## 原理
+
+1. AstrBot 接收用户消息并交给 LLM。
+2. LLM 根据问题选择合适的星穹智库查询工具。
+3. 插件通过异步 HTTP 请求读取星穹智库的索引、详情页和公开 JSON 数据。
+4. 插件解析角色、行迹、星魂、材料、配队和其他资料，并保留来源链接、版本和更新时间。
+5. 结构化查询结果返回给 LLM，由 LLM 生成适合用户阅读的回答。
+
+插件使用本地缓存减少重复请求，并支持交互式行迹、星魂以及资料之间的关联链接。游戏数据按新增方式更新，查询时不会因为旧版本数据缺失而拒绝返回结果。
+
+## 数据来源
+
+数据来自[星穹智库](https://sr.appfeng.com/)。查询结果中的来源链接会指向对应的角色、光锥、遗器、敌对、物品、配队或其他详情页面。
